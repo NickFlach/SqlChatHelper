@@ -7,7 +7,7 @@ interface SQLCodeBlockProps {
   onCopy?: () => void;
 }
 
-export function SQLCodeBlock({ sql, onCopy }: SQLCodeBlockProps) {
+export function SQLCodeBlock({ sql = '', onCopy }: SQLCodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -24,6 +24,10 @@ export function SQLCodeBlock({ sql, onCopy }: SQLCodeBlockProps) {
 
   // Simple SQL syntax highlighting
   const highlightSQL = (sql: string) => {
+    if (!sql || typeof sql !== 'string') {
+      return 'No SQL query generated';
+    }
+    
     const keywords = [
       'SELECT', 'FROM', 'WHERE', 'JOIN', 'INNER', 'LEFT', 'RIGHT', 'OUTER',
       'ON', 'GROUP', 'BY', 'ORDER', 'ASC', 'DESC', 'HAVING', 'LIMIT',

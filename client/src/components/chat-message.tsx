@@ -52,7 +52,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
 
   const handleCopySQL = async () => {
     try {
-      await navigator.clipboard.writeText(message.generatedSQL);
+      await navigator.clipboard.writeText(message.generatedSQL || '');
       toast({
         title: "Copied to clipboard",
         description: "SQL query copied successfully",
